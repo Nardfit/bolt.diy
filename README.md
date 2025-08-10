@@ -225,3 +225,45 @@ Explore upcoming features and priorities on our [Roadmap](https://roadmap.sh/r/o
 ## FAQ
 
 For answers to common questions, issues, and to see a list of recommended models, visit our [FAQ Page](FAQ.md).
+
+## Video Tiles Wall
+
+Rotating grid of YouTube videos sourced from a CSV. Autoplays, mutes, loops, and minimizes YouTube UI overlays.
+
+### Features
+- Shows 4, 6, or 8 tiles at once (defaults to 6)
+- Autoplay + mute + loop, with minimal overlays (modest branding, controls off)
+- Swaps to a fresh set every N seconds (defaults to 60)
+- Clean, modern "card" look with caption from your CSV's `exerciseName`
+- Load `videos.csv` automatically, or upload your own CSV via the header
+
+### Getting started
+1. Open `index.html` in a browser via a local server (recommended) or drop it into any static host.
+   - Quick local server: `python3 -m http.server 5173` then visit `http://localhost:5173/`
+2. Use the header controls to set Tiles (4/6/8) and Swap (sec).
+3. Provide your CSV (auto-loads `videos.csv` if present). You can also click "Sample CSV" to download the template.
+
+### CSV format
+- Required columns:
+  - `exerciseName` — shown as the card caption
+  - `videoUrl` — YouTube URL or ID (`https://youtu.be/...`, `https://www.youtube.com/watch?v=...`, `.../embed/...`, or bare ID)
+- Flexible alternatives supported for URL: `url`, `youtube`, `youtubeUrl`, `link`, `Video`, `video`
+
+Example `videos.csv`:
+
+```csv
+exerciseName,videoUrl
+Sprint Intervals,https://www.youtube.com/watch?v=2J7f9xQ1Q0o
+Upper Body Strength,https://youtu.be/dXy3NjHt88U
+Core Burner,https://www.youtube.com/watch?v=AnYl6Nk9GOA
+Yoga Flow,https://www.youtube.com/watch?v=v7AYKMP6rOE
+HIIT Ladder,https://www.youtube.com/watch?v=ml6cT4AZdqI
+Mobility Reset,https://youtu.be/3-fYKgJE2pg
+Glute Activation,https://www.youtube.com/watch?v=EMAg9GdGDG8
+Cool Down,https://youtu.be/p7cj4IAmu_8
+```
+
+### Notes
+- Autoplay policies require videos to be muted to start automatically; this app sets `mute=1`.
+- YouTube overlays cannot be completely removed, but the app uses `youtube-nocookie.com`, `controls=0`, `modestbranding=1`, etc., to hide as much UI as possible.
+- The app rotates through your entire list without repeats until the deck is reshuffled.

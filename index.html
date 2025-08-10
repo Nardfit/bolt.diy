@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Tiles Wall</title>
+    <meta name="description" content="Rotating grid of YouTube videos sourced from CSV" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- PapaParse for CSV parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="dot"></div>
+        <h1>Video Tiles</h1>
+      </div>
+      <div class="controls">
+        <label class="control">
+          <span>Tiles</span>
+          <select id="tilesSelect">
+            <option value="4">4</option>
+            <option value="6" selected>6</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Swap (sec)</span>
+          <input id="swapSeconds" type="number" min="5" step="5" value="60" />
+        </label>
+        <label class="control file">
+          <span>Load CSV</span>
+          <input id="csvFile" type="file" accept=".csv" />
+        </label>
+        <a class="control link" id="downloadSample" href="./videos.csv" download>Sample CSV</a>
+        <span class="status" id="status"></span>
+      </div>
+    </header>
+
+    <main>
+      <div id="grid" class="grid cols-3"></div>
+    </main>
+
+    <noscript>
+      This app requires JavaScript to load and rotate videos.
+    </noscript>
+  </body>
+</html>
